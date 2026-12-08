@@ -6,8 +6,8 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "rectangle.hpp"
-#include "xquare.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
 
 namespace koltsov
 {
@@ -25,7 +25,7 @@ namespace koltsov
   constexpr std::size_t FIGURE_COUNT = 2;
   constexpr int DECIMAL_PRECISION = 2;
 
-  constexpr const char* INVALID_INPUT = "invalid  scaling parameters";
+  constexpr const char* INVALID_INPUT = "invalid scaling parameters";
   constexpr const char* INVALID_SCALE = "Error: scale coefficient must be positive and finite";
   constexpr const char* EMPTY_FIGURES = "Cannot calculate frame for an empty collection";
 
@@ -178,7 +178,7 @@ void koltsov::scaleFigures(Shape* const figures[], std::size_t count, point_t po
     const point_t NEW_POSITION
         = {position.x + coefficient * (CENTER.x - position.x), position.y + coefficient * (CENTER.y - position.y)};
 
-    figures[index]->scale(coefficient, CENTER);
     figures[index]->move(NEW_POSITION);
+    figures[index]->scale(coefficient);
   }
 }
