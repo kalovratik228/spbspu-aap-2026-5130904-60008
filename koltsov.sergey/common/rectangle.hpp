@@ -1,14 +1,14 @@
-#ifndef XQUARE_HPP
-#define XQUARE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace koltsov
 {
-  class Xquare: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Xquare(double side, point_t pos);
+    Rectangle(double width, double height, point_t pos);
 
     double getArea() const override;
 
@@ -18,10 +18,12 @@ namespace koltsov
 
     void move(double dx, double dy) override;
 
-    void scale(double k, point_t mcentre) override;
+    void scale(double k) override;
+
+    Shape* clone() const override;
 
   private:
-    xquare_t data_;
+    rectangle_t data_;
   };
 }
 
